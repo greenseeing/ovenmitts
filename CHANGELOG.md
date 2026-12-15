@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-15
+
 ### Security
 
 - `lru` 0.18.1 -> 0.18.2 (RUSTSEC-2026-0253) and `rustix` 1.1.4 -> 1.1.6
@@ -490,7 +492,8 @@ release; no tag or binaries exist for it.
   TUI — an operator is present — while unattended line-mode runs leave it
   loaded so the tray isn't left open.
 
-[Unreleased]: https://github.com/greenseeing/ovenmitts/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/greenseeing/ovenmitts/compare/v0.2.4...HEAD
+[0.2.4]: https://github.com/greenseeing/ovenmitts/releases/tag/v0.2.4
 [0.2.3]: https://github.com/greenseeing/ovenmitts/releases/tag/v0.2.3
 [0.2.2]: https://github.com/greenseeing/ovenmitts/releases/tag/v0.2.2
 [0.2.1]: https://github.com/greenseeing/ovenmitts/releases/tag/v0.2.1
