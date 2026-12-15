@@ -4,7 +4,7 @@
 # and attestations via the job-scoped `permissions` below.
 #
 # Image tags on cargo-zigbuild are the tool version, not the Rust version —
-# 0.23.0 ships Rust 1.93.0; older-looking tags can carry a Rust below this
+# 0.25.0 ships Rust 1.93.0; older-looking tags can carry a Rust below this
 # crate's 1.88 MSRV. GitHub's runners are amd64-only; the arm64 binary is
 # cross-compiled, exactly as it was on Codeberg's.
 #
@@ -28,7 +28,7 @@ jobs:
       contents: write # create the release and upload assets
       id-token: write # mint the OIDC token attest-build-provenance signs with
       attestations: write # record the provenance attestation
-    container: ghcr.io/rust-cross/cargo-zigbuild:0.23.0@sha256:b8364c2c60cdcc9b95c402d17654bff517410926a35678bd89dd924b8158d6ae
+    container: ghcr.io/rust-cross/cargo-zigbuild:0.25.0@sha256:ea4ead607c097ff56803a672b2c6516ae231fa104fe75002b21c44865e4756b5
     defaults:
       run:
         # Container jobs default to sh; the build step below is written for bash.

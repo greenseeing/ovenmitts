@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `toml_edit` 0.22 -> 0.25. `ovenmitts` still rewrites only the `device` key
   in `config.toml` and keeps comments and other keys; the lockfile drops the
   duplicate `winnow` and `toml_datetime` copies.
+- Release builds use the `cargo-zigbuild` 0.25.0 image (was 0.23.0, same
+  Rust 1.93.0), still pinned by digest.
 
 ## [0.2.3] - 2026-09-06
 
