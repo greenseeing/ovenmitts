@@ -58,7 +58,7 @@ pub fn burn_iso(
         let _ = writeln!(
             f,
             "=== burn attempt {} ===",
-            chrono::Utc::now().format("%Y-%m-%d %H:%M:%S UTC")
+            crate::utc::labeled(crate::utc::now())
         );
     }
     run_streaming(&tools.xorriso, &args, stall, &mut |line| {

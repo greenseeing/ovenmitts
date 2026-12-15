@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `lru` 0.18.1 -> 0.18.2 (RUSTSEC-2026-0253) and `rustix` 1.1.4 -> 1.1.6
   (RUSTSEC-2026-0486, GHSA-jh2m-fhpj-3vr7), both pulled in through `ratatui`
   and `crossterm`. Neither vulnerable path is called by ovenmitts.
+- Replaced `chrono`, which is unmaintained (RUSTSEC-2026-0543, no fixed
+  release), with `time`, which `ratatui` already builds. Every timestamp in
+  SET.txt, MANIFEST, run reports, logs and the default `ARCHIVE_YYYYMMDD`
+  label is byte-identical; the lockfile drops 14 crates.
 
 ### Changed
 

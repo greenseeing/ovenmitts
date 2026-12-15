@@ -361,7 +361,7 @@ pub fn write_set_txt(
     set: &SpanSet,
     parity_shas: &[(String, String)],
     media_label: &str,
-    created: chrono::DateTime<chrono::Utc>,
+    created: crate::utc::UtcDateTime,
 ) -> Result<()> {
     use std::fmt::Write as _;
     let data: Vec<&DiscPlan> = span
@@ -389,9 +389,9 @@ pub fn write_set_txt(
         t,
         "set id: {}-{}",
         span.base_label,
-        created.format("%Y%m%dT%H%M%SZ")
+        crate::utc::compact(created)
     );
-    let _ = writeln!(t, "created: {}", created.format("%Y-%m-%d %H:%M:%S UTC"));
+    let _ = writeln!(t, "created: {}", crate::utc::labeled(created));
     let _ = writeln!(
         t,
         "discs: {n_total} total = {n_data} data + {} parity ({media_label})",
@@ -538,7 +538,6 @@ pub fn write_set_txt(
 mod tests {
     use super::*;
     use crate::plan::PayloadMember;
-    use chrono::TimeZone;
 
     // BD-R 25 with 5% headroom (the spec's worked example) and the
     // single-file overhead pad: 16 MiB + 1 sector.
@@ -973,8 +972,8 @@ mod tests {
         (span, set, parity_shas)
     }
 
-    fn created() -> chrono::DateTime<chrono::Utc> {
-        chrono::Utc.with_ymd_and_hms(2026, 8, 5, 14, 0, 0).unwrap()
+    fn created() -> crate::utc::UtcDateTime {
+        time::macros::utc_datetime!(2026-08-05 14:00:00)
     }
 
     #[test]

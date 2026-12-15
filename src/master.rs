@@ -156,11 +156,7 @@ pub fn write_manifest(
     use std::fmt::Write as _;
     let mut t = String::new();
     let _ = writeln!(t, "MANIFEST");
-    let _ = writeln!(
-        t,
-        "created: {}",
-        chrono::Utc::now().format("%Y-%m-%d %H:%M:%S UTC")
-    );
+    let _ = writeln!(t, "created: {}", crate::utc::labeled(crate::utc::now()));
     let _ = writeln!(t, "volume label: {label}");
     if let Some(n) = span {
         let _ = writeln!(
