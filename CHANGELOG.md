@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dependency updates within their current lines: `anyhow` 1.0.105, `clap`
   4.6.10, `libc` 0.2.191, `serde` 1.0.230, `sha2` 0.11.3, `signal-hook` 0.4.6,
   `toml` 1.2.3. Release action `softprops/action-gh-release` 3.0.3 -> 3.0.6.
+- `toml_edit` 0.22 -> 0.25. `ovenmitts` still rewrites only the `device` key
+  in `config.toml` and keeps comments and other keys; the lockfile drops the
+  duplicate `winnow` and `toml_datetime` copies.
 
 ## [0.2.3] - 2026-09-06
 
