@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- `lru` 0.18.1 -> 0.18.2 (RUSTSEC-2026-0253) and `rustix` 1.1.4 -> 1.1.6
+  (RUSTSEC-2026-0486, GHSA-jh2m-fhpj-3vr7), both pulled in through `ratatui`
+  and `crossterm`. Neither vulnerable path is called by ovenmitts.
+
+### Changed
+
+- Dependency updates within their current lines: `anyhow` 1.0.105, `clap`
+  4.6.10, `libc` 0.2.191, `serde` 1.0.230, `sha2` 0.11.3, `signal-hook` 0.4.6,
+  `toml` 1.2.3. Release action `softprops/action-gh-release` 3.0.3 -> 3.0.6.
+
 ## [0.2.3] - 2026-09-06
 
 ### Changed
