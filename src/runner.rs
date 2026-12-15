@@ -296,7 +296,7 @@ impl RunLog {
         writeln!(
             file,
             "=== run {} (ovenmitts {}) ===",
-            chrono::Utc::now().format("%Y-%m-%d %H:%M:%S UTC"),
+            crate::utc::labeled(crate::utc::now()),
             env!("CARGO_PKG_VERSION")
         )?;
         Ok(Self {
@@ -349,11 +349,7 @@ impl RunLog {
             _ => None,
         };
         if let Some(line) = line {
-            let _ = writeln!(
-                self.file,
-                "{} {line}",
-                chrono::Utc::now().format("%Y-%m-%d %H:%M:%S")
-            );
+            let _ = writeln!(self.file, "{} {line}", crate::utc::plain(crate::utc::now()));
         }
     }
 }
@@ -1144,7 +1140,7 @@ impl<'a> BurnRun<'a> {
             &set,
             &parity_shas,
             cx.media.kind.label(),
-            chrono::Utc::now(),
+            crate::utc::now(),
         )?;
         let set_txt_sha = hashing::sha256_file(&set_txt, &mut |_, _| {})?;
         self.done(
@@ -2439,7 +2435,7 @@ fn staging_free_bytes(dir: &Path) -> Result<u64> {
 }
 
 fn default_label() -> String {
-    format!("ARCHIVE_{}", chrono::Utc::now().format("%Y%m%d"))
+    format!("ARCHIVE_{}", crate::utc::day(crate::utc::now()))
 }
 
 fn sanitize_label(raw: &str) -> String {
@@ -2563,11 +2559,7 @@ fn report_text(report: &RunReport, tools: &Tools) -> String {
     use std::fmt::Write as _;
     let mut t = String::new();
     let _ = writeln!(t, "ovenmitts {} run report", env!("CARGO_PKG_VERSION"));
-    let _ = writeln!(
-        t,
-        "finished: {}",
-        chrono::Utc::now().format("%Y-%m-%d %H:%M:%S UTC")
-    );
+    let _ = writeln!(t, "finished: {}", crate::utc::labeled(crate::utc::now()));
     let _ = writeln!(t, "tools:");
     let _ = writeln!(t, "  xorriso: {}", tools.xorriso.display());
     if let Some(par2) = &tools.par2 {

@@ -5,6 +5,29 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- `lru` 0.18.1 -> 0.18.2 (RUSTSEC-2026-0253) and `rustix` 1.1.4 -> 1.1.6
+  (RUSTSEC-2026-0486, GHSA-jh2m-fhpj-3vr7), both pulled in through `ratatui`
+  and `crossterm`. Neither vulnerable path is called by ovenmitts.
+- Replaced `chrono`, which is unmaintained (RUSTSEC-2026-0543, no fixed
+  release), with `time`, which `ratatui` already builds. Every timestamp in
+  SET.txt, MANIFEST, run reports, logs and the default `ARCHIVE_YYYYMMDD`
+  label is byte-identical; the lockfile drops 14 crates.
+
+### Changed
+
+- Dependency updates within their current lines: `anyhow` 1.0.105, `clap`
+  4.6.10, `libc` 0.2.191, `serde` 1.0.230, `sha2` 0.11.3, `signal-hook` 0.4.6,
+  `toml` 1.2.3. Release action `softprops/action-gh-release` 3.0.3 -> 3.0.6.
+- `toml_edit` 0.22 -> 0.25. `ovenmitts` still rewrites only the `device` key
+  in `config.toml` and keeps comments and other keys; the lockfile drops the
+  duplicate `winnow` and `toml_datetime` copies.
+- Release builds use the `cargo-zigbuild` 0.25.0 image (was 0.23.0, same
+  Rust 1.93.0), still pinned by digest.
+
 ## [0.2.3] - 2026-09-06
 
 ### Changed
